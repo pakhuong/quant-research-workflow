@@ -1,21 +1,33 @@
 # Quantitative trading research
 
-Use this [Agent Skill](SKILL.md) for a single research question, one stage of a study or a full evaluation. It can start with an observation, an existing strategy, or a research record. It supports historical simulation and paper trading. Live trading is outside its scope.
+[`quant-research-workflow`](SKILL.md) helps an AI agent turn a trading idea into a testable hypothesis, compare strategies after costs, and record what the evidence supports. Use it for one research question or a full study. It covers historical simulation and paper trading. Live trading is outside its scope.
 
 ## Install
 
-The repository root is the skill directory. Place it in your agent's skills directory as `quant-research-workflow` or link an existing checkout. For a user installation in `~/.agents/skills`, run these commands from the repository root when the destination is free.
+Run the [skills CLI](https://skills.sh/docs/cli) in the project where you plan to do the research.
+
+```sh
+npx skills add pakhuong/quant-research-workflow
+```
+
+Start a fresh agent session in that project. To try the skill without market data, ask your agent to define a hypothesis.
+
+> Use $quant-research-workflow to turn my observation that stocks with large opening gaps reverse before the close into a testable hypothesis. Define the benchmark and a rejection rule. Stop before collecting data.
+
+The skill includes [market notes](references/markets/), a [research record](assets/research-record.md) and a [version lock](assets/lock.md). Planning requires no Python environment or trading framework. The optional validation scripts use the Python standard library.
+
+### Link a local checkout
+
+If you edit the skill locally, you can link this checkout instead of installing it with the CLI. Run these commands from the repository root if the destination is free. Keep only one installation active.
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
 ln -s "$PWD" "$HOME/.agents/skills/quant-research-workflow"
 ```
 
-Keep one active installation. Start a fresh agent session in the project where the study belongs. The skill includes its own references and templates. It needs no sibling skills, trading framework or Python environment for planning. Both optional validation scripts use the Python standard library. The tools and data for actual experiments depend on the study.
-
 ## Example requests
 
-- "Use $quant-research-workflow to turn my observation about opening gaps into a falsifiable hypothesis. Stop after stage 1."
+- "Use $quant-research-workflow to check whether my backtest used data that arrived after each trade decision."
 - "Use $quant-research-workflow to compare the two strategies in this project on development data. Include fees and slippage."
 - "Use $quant-research-workflow to resume the study in research/carry/record.md and identify what still prevents confirmation."
 
