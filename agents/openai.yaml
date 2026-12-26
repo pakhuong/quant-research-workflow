@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quantitative Trading Research"
+  short_description: "Research and evaluate trading strategies"
+  default_prompt: "Use $quant-research-workflow to evaluate a trading strategy."
