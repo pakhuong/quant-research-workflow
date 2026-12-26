@@ -10,28 +10,35 @@ Run the [skills CLI](https://skills.sh/docs/cli) in the project where you plan t
 npx skills add pakhuong/quant-research-workflow
 ```
 
-Start a fresh agent session in that project. To try the skill without market data, ask your agent to define a hypothesis.
-
-> Use $quant-research-workflow to turn my observation that stocks with large opening gaps reverse before the close into a testable hypothesis. Define the benchmark and a rejection rule. Stop before collecting data.
-
 The skill includes [market notes](references/markets/), a [research record](assets/research-record.md) and a [version lock](assets/lock.md). Planning requires no Python environment or trading framework. The optional validation scripts use the Python standard library.
 
-### Link a local checkout
+## Example requests
 
-If you edit the skill locally, you can link this checkout instead of installing it with the CLI. Run these commands from the repository root if the destination is free. Keep only one installation active.
+Start a fresh chat in your project. Try this prompt without market data.
+
+> I suspect that stocks with large opening gaps tend to reverse before the close. Use the quant-research-workflow skill to turn that idea into a testable hypothesis. Define a benchmark and a rejection rule. Stop before collecting data.
+
+For an existing study, copy the prompt for your agent and adapt the task to your project.
+
+| Agent | Example chat prompt |
+| --- | --- |
+| [Codex CLI and IDE extension](https://developers.openai.com/codex/skills/) | `Use $quant-research-workflow to check whether my backtest used data that arrived after each trade decision.` |
+| [Claude Code](https://code.claude.com/docs/en/skills#pass-arguments-to-skills) | `/quant-research-workflow Compare the two strategies in this project on development data only. Include fees and slippage.` |
+| [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills#_use-skills-as-slash-commands) | `/quant-research-workflow Resume the study in research/carry/record.md and identify what still prevents confirmation.` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/#how-it-works) | `Use the quant-research-workflow skill to compare the fills in my paper trading log with the simulated fills. Flag any unexplained differences.` |
+
+Gemini CLI uses the task description to select a skill. If it asks for approval, check that it selected `quant-research-workflow`.
+
+Study files follow the host project's conventions or default to `research/<study-name>/` in that project. Keep the record, prior data use and version locks available across sessions. An independent evaluation requires explicit authorization and agreed criteria. See the [holdout protocol](references/methodology/holdout.md).
+
+## Link a local checkout
+
+If you edit the skill locally, you can link this checkout instead of installing it with the CLI. Run these commands from the repository root if the destination is free. For [Claude Code](https://code.claude.com/docs/en/skills), replace `.agents` with `.claude`. Keep only one installation active per agent.
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
 ln -s "$PWD" "$HOME/.agents/skills/quant-research-workflow"
 ```
-
-## Example requests
-
-- "Use $quant-research-workflow to check whether my backtest used data that arrived after each trade decision."
-- "Use $quant-research-workflow to compare the two strategies in this project on development data. Include fees and slippage."
-- "Use $quant-research-workflow to resume the study in research/carry/record.md and identify what still prevents confirmation."
-
-Study files follow the host project's conventions or default to `research/<study-name>/` in that project. Keep the record, prior data use and version locks available across sessions. An independent evaluation requires explicit authorization and agreed criteria. See the [holdout protocol](references/methodology/holdout.md).
 
 ## Validate the checkout
 
